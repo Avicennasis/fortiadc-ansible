@@ -3,7 +3,7 @@
 # This file is part of Ansible
 #
 #
-#updata date:2019/03/12
+#update date:2019/03/12
 
 from __future__ import (absolute_import, division, print_function)
 __metaclass__ = type

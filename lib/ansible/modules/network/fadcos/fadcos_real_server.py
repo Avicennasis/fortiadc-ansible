@@ -3,7 +3,7 @@
 # This file is part of Ansible
 #
 #
-#updata date:2019/03/12
+#update date:2019/03/12
 
 from __future__ import (absolute_import, division, print_function)
 __metaclass__ = type
@@ -112,19 +112,19 @@ def param_check(module, connection):
     err_msg = []
 
     if (action == 'add' or action == 'edit' or action == 'delete') and not module.params['name']:
-        err_msg.append('The name need to set.')
+        err_msg.append('The name needs to be set.')
         res = False
     if action == 'add' and not module.params['status']:
-        err_msg.append('The status need to set.')
+        err_msg.append('The status needs to be set.')
         res = False
     if action == 'add' and not module.params['ip'] and not module.params['ipv6']:
         err_msg.append('The ip or ipv6 must be set.')
         res = False
     if is_vdom_enable(connection) and not module.params['vdom']:
-        err_msg.append('The vdom is enable in system setting, vdom must be set.')
+        err_msg.append('The vdom is enabled in system setting, vdom must be set.')
         res = False
     elif is_vdom_enable(connection) and module.params['vdom'] and not is_user_in_vdom(connection, module.params['vdom']):
-        err_msg.append('The user can not accsee the vdom ' + module.params['vdom'])
+        err_msg.append('The user cannot access the vdom ' + module.params['vdom'])
         res = False
 
     return res, err_msg
@@ -182,7 +182,7 @@ def main():
             res = False
             result['err_msg'] = 'Entry not found'
     else:
-        result['err_msg'] = 'error action: ' + action
+        result['err_msg'] = 'invalid action: ' + action
         result['failed'] = True
 
     if 'res' in result.keys() and type(result['res']) is dict\

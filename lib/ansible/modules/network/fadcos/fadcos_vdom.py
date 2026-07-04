@@ -3,7 +3,7 @@
 # This file is part of Ansible
 #
 #
-#updata date:2019/03/12
+#update date:2019/03/12
 
 from __future__ import (absolute_import, division, print_function)
 __metaclass__ = type
@@ -88,7 +88,7 @@ def main():
     action = module.params['action']
     result = {}
     if not is_vdom_enable(connection):
-        result['err_msg'] = 'vdom is disable in system setting, please check'
+        result['err_msg'] = 'vdom is disabled in system setting, please check'
         result['failed'] = True
     elif action == 'add':
         code, response = add_vdom(module, connection)
@@ -108,7 +108,7 @@ def main():
             res = False
             result['err_msg'] = 'Entry not found'
     else:
-        result['err_msg'] = 'error action: ' + action
+        result['err_msg'] = 'invalid action: ' + action
         result['failed'] = True
 
     if 'res' in result.keys() and type(result['res']) is dict\
